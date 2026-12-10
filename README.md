@@ -69,7 +69,7 @@ The agent uses `ConversationSummaryMemory`. Instead of storing every message wor
 * **Chat History Export:** Download your entire conversation analysis as a JSON file. The button stays disabled until the first message exists.
 * **Reset Conversation:** One click clears the visible chat, the agent together with its memory, the list of processed files, and the FAISS index. Click **Process & Embed Documents** again to rebuild the index from the files that are still in the uploader.
 * **API Key Protection:** Entering a different API key automatically clears the chat, the agent, the processed files list, and the index.
-* **Safety Rails:** Robust error handling for API quotas (429), invalid keys, safety restrictions, web search problems, network problems while the agent is created, and empty or corrupt files. Successes and short notices are shown as toast notifications, which are small pop-up messages.
+* **Safety Rails:** Robust error handling for API quotas (429), invalid keys, safety restrictions, web search rate limits, network problems while the agent is created, and empty or corrupt files. Successes and short notices are shown as toast notifications, which are small pop-up messages.
 * **Built-in Help:** A collapsible **"📖 How To Use"** panel with eight steps and a **"❓ Frequently Asked Questions"** panel with seven questions sit in the sidebar.
 
 ---
@@ -341,7 +341,7 @@ This screenshot shows a working session. The API key is filled in, the language 
 * **Retrieval limit.** Each document search returns the 3 chunks that rank as closest to the agent's query. If the needed information is not in those chunks, or is spread across many parts of a long document, the answer can be incomplete. Very broad questions, such as asking for a summary of the entire document, are built from the retrieved chunks and may leave out parts.
 * **No page numbers or scores.** The tool cards show the retrieved text, but the app does not show page numbers or similarity scores.
 * **Memory resets when the agent is rebuilt.** Processing new documents or changing the language or the creativity level creates a new agent with an empty summary memory, even though the earlier messages stay on the screen.
-* **Web search depends on an outside service.** The DuckDuckGo search can be rate limited or unavailable. When that happens, the app shows a notice that the web search tool is unavailable.
+* **Web search depends on an outside service.** The DuckDuckGo search can be rate limited or unavailable. When it is rate limited, the app shows a notice that the web search tool is unavailable or rate limited and asks the user to try again. Other web search failures are shown as a general error message with the technical details.
 * **Bring your own API key.** The app depends on the user's own Gemini key and its quota. Indexing documents and answering questions both use the API, so the quota can run out. Chunks of your documents and your questions are sent to Google's API for embedding and answering.
 * **Runtime downloads.** The ReAct prompt template is downloaded from the LangSmith hub each time the agent is built, so the app needs a working internet connection beyond the Gemini API itself.
 * **File recognition by name.** A new file with the same name as an already processed file is skipped as a duplicate, even if its content is different.
