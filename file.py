@@ -13,7 +13,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader, CSVLoader, TextLoader
 from langchain.tools.retriever import create_retriever_tool
-from langchain import hub
+from langsmith import Client as LangSmithClient
 from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
 
 st.set_page_config(
