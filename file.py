@@ -218,7 +218,7 @@ if "agent_executor" not in st.session_state \
 
         # 3. Initialize the LLM (Google Gemini)
         llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash", 
+            model="gemini-3.5-flash", 
             google_api_key=st.session_state["google_api_key"],
             temperature=creativity
         )
