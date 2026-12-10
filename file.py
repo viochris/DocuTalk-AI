@@ -113,7 +113,7 @@ with st.sidebar:
     if uploaded_files:
         st.success(f"✅ {len(uploaded_files)} document(s) uploaded. Ready to process.")
     else:
-        st.info("ℹ️ Awaiting documents. Upload PDFs to begin analysis.")
+        st.info("ℹ️ Awaiting documents. Upload documents to begin analysis.")
     
     # Trigger button for document processing and embedding
     process_btn = st.button("🚀 Process & Embed Documents")
@@ -472,7 +472,7 @@ with st.sidebar:
         is_downloaded = st.download_button(
             label="Download Chat History",
             data=chat_str,
-            file_name="docuchat_history.json",
+            file_name="docutalk_history.json",
             mime="application/json",
             icon="📥",
             key="dl_btn_bottom",  # Unique widget key to prevent duplicate element ID errors
