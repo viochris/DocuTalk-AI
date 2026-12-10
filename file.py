@@ -447,8 +447,8 @@ if prompt_text := st.chat_input(placeholder="Ask specific questions about your d
                     answer = "🔑 **Invalid API Key**\n\nPlease check the Google API Key settings in the sidebar."
 
                 # Handle web search tool rate limits or auth errors
-                elif "ratelimit" in error_msg.lower() or "auth" in error_msg.lower():
-                    answer = "🌐 **Search Tool Issue**\n\nThe web search tool is currently unavailable. I will try to answer based ONLY on the documents."
+                elif "ratelimit" in error_msg.lower():
+                    answer = "🌐 **Search Tool Issue**\n\nThe web search tool is currently unavailable or rate limited. Please wait a moment and ask again."
 
                 # Handle all other unexpected runtime errors
                 else:
@@ -501,7 +501,7 @@ with st.sidebar:
         3. **Creativity:** Adjust the slider. Low (0.1) for strict facts, High (0.7+) for fluid explanation.
         4. **Upload:** Click **'Browse files'** to select your PDF, CSV, MD, or TXT files.
         5. **Process:** Click **'Process & Embed Documents'**.
-        6. **Chat:** Type your question. The AI answers based strictly on your documents.
+        6. **Chat:** Type your question. The AI searches your documents first, and uses its own knowledge or a web search only if the documents lack the answer.
         7. **Export:** Click **'Download Chat History'** to save the conversation as JSON.
         8. **Add More:** Need to add another file? Simply upload it and click **'Process'** again.
         """)
@@ -520,8 +520,8 @@ with st.sidebar:
         **Q: Can I add more documents in the middle of a conversation?** A: **Yes!** Upload new files and click Process. The AI updates its knowledge base instantly.
 
         **Q: What happens if I refresh the page?** A: All data (documents & chat) will be lost because this session is temporary.
-
-        **Q: Why does the AI say "I don't know"?** A: It is restricted to answer **only** based on your uploaded files to prevent hallucinations.
+        
+        **Q: Why does the AI say "I don't know"?** A: The AI checks your uploaded files first. If they do not contain the answer, it may use its own knowledge or a web search, and it may also say it does not know. Open the cards under your question to see which source it used.
 
         **Q: Is my API Key safe?** A: Yes. Your API Key is used only for this session to communicate with Google's servers and is not stored permanently.
         """)
