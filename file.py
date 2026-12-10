@@ -227,7 +227,10 @@ if "agent_executor" not in st.session_state \
         tools = [DuckDuckGoSearchRun(name="Web Search"), retriever_tool]
 
         # 5. Pull and Customize the Prompt Template
-        prompt_agent = hub.pull("hwchase17/react-chat")
+        prompt_agent = LangSmithClient().pull_prompt(
+            "hwchase17/react-chat",
+            dangerously_pull_public_prompt=True
+        )
 
         # Enforce priority on document search AND inject Language settings AND FORMATTING
         # 👇 INFO: Use f-string (f""") so Python can read the {chosen_language} variable
